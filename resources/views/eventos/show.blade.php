@@ -13,5 +13,9 @@
     <p>Local: {{ $evento->local }}</p>
     <p>Inscritos: {{ $evento->inscritos }} de {{ $evento->vagas }}</p>
 
+    @if ($evento->descricao)
+        <p>{{ $evento->descricao }}</p>
+    @endif
+
     <p><a href="{{ route('eventos.index') }}">Voltar aos eventos</a></p>
 @endsection

@@ -62,3 +62,55 @@ conteúdo; se duas definições usarem o mesmo nome, só uma fica. Uso para o t�
 o conteúdo principal. `@push`/`@stack` acrescenta: várias views ou componentes podem
 empilhar conteúdo no mesmo `@stack` sem se substituírem. Uso para CSS ou JS que só
 algumas páginas precisam, como as cores das etiquetas só na página inicial.
+
+
+
+
+# PL05
+
+## A3: erro das sessões
+Primeira linha do erro: SQLSTATE[HY000] [1049] Unknown database 'isla_eventos' (Connection: mysql, Host: 127.0.0.1, Port: 3308, Database: isla_eventos, SQL: select * from `sessions` where `id` = ... limit 1)
+O Laravel procura a tabela `sessions` porque o SESSION_DRIVER do .env é `database`, ou seja,
+guarda as sessões numa tabela da base de dados, mesmo que eu nunca a tenha criado.
+
+## A4: tabelas do Laravel
+O `db:show` deu erro porque o `performance_schema` não existe no MySQL do XAMPP. Contei as
+tabelas no phpMyAdmin: depois do `migrate` são 10 (cache, cache_locks, eventos, failed_jobs,
+job_batches, jobs, migrations, password_reset_tokens, sessions, users).
+
+## B2: tipos MySQL
+`titulo` ficou varchar(150), `data` ficou date e `vagas` ficou smallint unsigned.
+`vagas` é unsigned porque um número de vagas nunca pode ser negativo, e assim o mesmo
+espaço guarda valores de 0 a 65535.
+
+## B3: status e rollback
+No `migrate:status` a migration create_eventos_table ficou no lote (número).
+Depois do `rollback` a tabela `eventos` desapareceu do phpMyAdmin, porque foi chamado o
+método `down()` da migration, que apaga a tabela. O `migrate` voltou a criá-la com o `up()`.
+
+## C2: ids
+Ficaram os ids 1 a 5, pela ordem do seeder (1 Workshop de Laravel, 2 Palestra: Carreiras em
+Cibersegurança, 3 Hackathon ISLA 24h, 4 Git e GitHub para iniciantes, 5 Conversa com antigos
+alunos DWDM).
+
+## C3: migrate:fresh --seed
+Por ordem: apaga todas as tabelas da base de dados, corre todas as migrations do zero para as
+criar outra vez, e depois corre o DatabaseSeeder, que chama o EventoSeeder e volta a inserir
+os eventos. Nunca o correria num servidor com inscrições reais porque apaga todos os dados,
+incluindo essas inscrições.
+
+## D3: erro do stdClass
+Primeira linha do erro: (cola aqui)
+O Query Builder devolve objectos (stdClass), e as views liam arrays com `$evento['campo']`,
+por isso é preciso `$evento->campo`.
+
+## D4: códigos HTTP
+/ → (código); /eventos → (código); /eventos?tipo=workshop → (código);
+/eventos?tipo=xpto → (código, com alerta); /eventos/2 → (código, esgotado);
+/eventos/99 → (código); /eventos/tipo/xpto → (código).
+
+## D5: injecção
+Com `/eventos?tipo=' OR '1'='1` aparecem (número) eventos. O SQL gerado é
+`select * from `eventos` where `tipo` = ?`. O `?` é um marcador: o valor vai separado da
+consulta e a base de dados trata-o sempre como texto, nunca como SQL, por isso a
+injecção não funciona.
