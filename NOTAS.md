@@ -84,7 +84,7 @@ job_batches, jobs, migrations, password_reset_tokens, sessions, users).
 espaço guarda valores de 0 a 65535.
 
 ## B3: status e rollback
-No `migrate:status` a migration create_eventos_table ficou no lote (número).
+No `migrate:status` a migration create_eventos_table ficou no lote 1.
 Depois do `rollback` a tabela `eventos` desapareceu do phpMyAdmin, porque foi chamado o
 método `down()` da migration, que apaga a tabela. O `migrate` voltou a criá-la com o `up()`.
 
@@ -100,17 +100,17 @@ os eventos. Nunca o correria num servidor com inscrições reais porque apaga to
 incluindo essas inscrições.
 
 ## D3: erro do stdClass
-Primeira linha do erro: (cola aqui)
+Primeira linha do erro: Cannot use object of type stdClass as array
 O Query Builder devolve objectos (stdClass), e as views liam arrays com `$evento['campo']`,
 por isso é preciso `$evento->campo`.
 
 ## D4: códigos HTTP
-/ → (código); /eventos → (código); /eventos?tipo=workshop → (código);
-/eventos?tipo=xpto → (código, com alerta); /eventos/2 → (código, esgotado);
-/eventos/99 → (código); /eventos/tipo/xpto → (código).
+/ → 200; /eventos → 200; /eventos?tipo=workshop → 200;
+/eventos?tipo=xpto → 200 (com alerta); /eventos/2 → 200 (esgotado);
+/eventos/99 → 404; /eventos/tipo/xpto → 404.
 
 ## D5: injecção
-Com `/eventos?tipo=' OR '1'='1` aparecem (número) eventos. O SQL gerado é
+Com `/eventos?tipo=' OR '1'='1` aparecem 0 eventos (aparece o alerta de que não há eventos). O SQL gerado é
 `select * from `eventos` where `tipo` = ?`. O `?` é um marcador: o valor vai separado da
 consulta e a base de dados trata-o sempre como texto, nunca como SQL, por isso a
 injecção não funciona.
