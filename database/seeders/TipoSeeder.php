@@ -2,16 +2,15 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Tipo;
 use Illuminate\Database\Seeder;
 
 class TipoSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        Tipo::create(['nome' => 'Workshop', 'slug' => 'workshop']);
+        Tipo::create(['nome' => 'Palestra', 'slug' => 'palestra']);
+        Tipo::create(['nome' => 'Hackathon', 'slug' => 'hackathon']);
     }
 }
