@@ -8,8 +8,14 @@
     @endif
 
     <h1>{{ $evento->titulo }}</h1>
-    <p>Tipo: {{ ucfirst($evento->tipo) }}</p>
-    <p>Data: {{ date('d/m/Y', strtotime($evento->data)) }}</p>
+
+    <p>
+        Tipo:
+        @if ($evento->tipo)
+            <a href="{{ route('tipos.show', $evento->tipo->slug) }}">{{ $evento->tipo->nome }}</a>
+        @endif
+    </p>
+    <p>Data: {{ $evento->data->format('d/m/Y') }}</p>
     <p>Local: {{ $evento->local }}</p>
     <p>Inscritos: {{ $evento->inscritos }} de {{ $evento->vagas }}</p>
 
