@@ -114,3 +114,16 @@ Com `/eventos?tipo=' OR '1'='1` aparecem 0 eventos (aparece o alerta de que não
 `select * from `eventos` where `tipo` = ?`. O `?` é um marcador: o valor vai separado da
 consulta e a base de dados trata-o sempre como texto, nunca como SQL, por isso a
 injecção não funciona.
+
+
+## PL06
+
+### A2 — Nome da tabela e plural
+Se o modelo se chamasse `Local`, o Laravel procuraria por defeito a tabela `locals` (plural em inglês). Como a tabela se chama `locais`, seria preciso indicar o nome explicitamente com `#[Table('locais')]` por cima da classe do modelo.
+
+### B3 — Ordem dos seeders
+O `TipoSeeder` tem de correr antes do `EventoSeeder` porque os eventos têm uma coluna `tipo_id` com chave estrangeira a apontar para `tipos.id`. Se o `EventoSeeder` corresse primeiro, os tipos ainda não existiam na base de dados.
+
+### C2 — Consultas (N+1 vs `with()`)
+- Sem `with('tipo')`: faz 1 consulta para buscar os eventos + 1 consulta por cada evento para buscar o respetivo tipo (com 1000 eventos seriam **1001 consultas**).
+- Com `with('tipo')`: faz **2 consultas** (1 para os eventos e 1 para os tipos com `whereIn`), mesmo que haja 1000 eventos.
