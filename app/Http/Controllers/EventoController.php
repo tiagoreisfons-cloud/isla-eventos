@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Evento;
+use App\Models\Tipo;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class EventoController extends Controller
@@ -12,42 +13,48 @@ class EventoController extends Controller
     {
         $tipo = $request->query('tipo');
 
-        $eventos = DB::table('eventos')
-            ->when($tipo, fn ($consulta) => $consulta->where('tipo', $tipo))
+        $eventos = Evento::with('tipo')
+            ->when($tipo, fn ($c) => $c->whereRelation('tipo', 'slug', $tipo))
             ->orderBy('data')
             ->get();
+
+        $tipos = Tipo::orderBy('nome')->get();
 
         return view('eventos.index', [
             'eventos' => $eventos,
             'tipo' => $tipo,
+            'tipos' => $tipos,
         ]);
     }
 
-    public function show(int $id): View
+    public function show(Evento $evento): View
     {
-        $evento = DB::table('eventos')->find($id);
+        $evento->loadMissing('tipo');
 
-        if ($evento === null) {
-            abort(404);
-        }
-
-        return view('eventos.show', ['evento' => $evento]);
+        return view('eventos.show', [
+            'evento' => $evento,
+        ]);
     }
 
     public function porTipo(string $tipo): View
     {
-        $eventos = DB::table('eventos')
-            ->where('tipo', $tipo)
+        $tiposValidos = Tipo::pluck('slug')->all();
+
+        if (! in_array($tipo, $tiposValidos, true)) {
+            abort(404);
+        }
+
+        $eventos = Evento::with('tipo')
+            ->whereRelation('tipo', 'slug', $tipo)
             ->orderBy('data')
             ->get();
 
-        if ($eventos->isEmpty()) {
-            abort(404);
-        }
+        $tipos = Tipo::orderBy('nome')->get();
 
         return view('eventos.index', [
             'eventos' => $eventos,
             'tipo' => $tipo,
+            'tipos' => $tipos,
         ]);
     }
 }

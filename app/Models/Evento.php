@@ -11,7 +11,9 @@ class Evento extends Model
 {
     protected function casts(): array
     {
-        return ['data' => 'date'];
+        return [
+            'data' => 'date',
+        ];
     }
 
     public function tipo(): BelongsTo

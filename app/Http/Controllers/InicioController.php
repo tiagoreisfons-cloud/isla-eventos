@@ -2,19 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Evento;
+use App\Models\Tipo;
 use Illuminate\View\View;
 
 class InicioController extends Controller
 {
     public function index(): View
     {
-        $proximos = DB::table('eventos')
+        $proximos = Evento::with('tipo')
             ->where('data', '>=', now()->toDateString())
             ->orderBy('data')
             ->limit(3)
             ->get();
 
-        return view('inicio', ['proximos' => $proximos]);
+        $tiposContagem = Tipo::withCount('eventos')
+            ->orderBy('nome')
+            ->get();
+
+        return view('inicio', [
+            'proximos' => $proximos,
+            'tiposContagem' => $tiposContagem,
+        ]);
     }
 }
