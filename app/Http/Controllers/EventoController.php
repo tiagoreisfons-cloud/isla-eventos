@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\EventoRequest;
 use App\Models\Evento;
 use App\Models\Tipo;
 use Illuminate\Http\RedirectResponse;
@@ -67,18 +68,9 @@ class EventoController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(EventoRequest $request): RedirectResponse
     {
-        $dados = $request->validate([
-            'titulo'    => ['required', 'string', 'max:150'],
-            'tipo_id'   => ['required', 'exists:tipos,id'],
-            'data'      => ['required', 'date', 'after_or_equal:today'],
-            'local'     => ['required', 'string', 'max:100'],
-            'vagas'     => ['required', 'integer', 'min:1', 'max:500'],
-            'descricao' => ['nullable', 'string', 'max:2000'],
-        ]);
-
-        $evento = Evento::create($dados);
+        $evento = Evento::create($request->validated());
 
         return redirect()->route('eventos.show', $evento)
             ->with('sucesso', 'Evento criado.');
