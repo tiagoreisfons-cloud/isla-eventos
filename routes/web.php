@@ -21,6 +21,9 @@ Route::get('/eventos/{evento}/editar', [EventoController::class, 'edit'])
 Route::put('/eventos/{evento}', [EventoController::class, 'update'])
     ->whereNumber('evento')
     ->name('eventos.update');
+Route::delete('/eventos/{evento}', [EventoController::class, 'destroy'])
+    ->whereNumber('evento')
+    ->name('eventos.destroy');
 
 Route::get('/tipos/{tipo:slug}', [TipoController::class, 'show'])->name('tipos.show');
 

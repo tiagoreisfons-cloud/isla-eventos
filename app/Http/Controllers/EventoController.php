@@ -91,4 +91,12 @@ class EventoController extends Controller
         return redirect()->route('eventos.show', $evento)
             ->with('sucesso', 'Evento actualizado.');
     }
+
+    public function destroy(Evento $evento): RedirectResponse
+    {
+        $evento->delete();
+
+        return redirect()->route('eventos.index')
+            ->with('sucesso', 'Evento apagado.');
+    }
 }
