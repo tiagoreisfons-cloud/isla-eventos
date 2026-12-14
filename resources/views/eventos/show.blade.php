@@ -23,5 +23,14 @@
         <p>{{ $evento->descricao }}</p>
     @endif
 
+    <p><a href="{{ route('eventos.edit', $evento) }}" class="botao">Editar</a></p>
+
+    <form method="POST" action="{{ route('eventos.destroy', $evento) }}"
+          onsubmit="return confirm('Apagar este evento?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="botao">Apagar</button>
+    </form>
+
     <p><a href="{{ route('eventos.index') }}">Voltar aos eventos</a></p>
 @endsection

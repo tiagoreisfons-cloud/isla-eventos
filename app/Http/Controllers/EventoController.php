@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\EventoRequest;
 use App\Models\Evento;
 use App\Models\Tipo;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -56,5 +58,45 @@ class EventoController extends Controller
             'tipo' => $tipo,
             'tipos' => $tipos,
         ]);
+    }
+
+    public function create(): View
+    {
+        return view('eventos.create', [
+            'evento' => new Evento(),
+            'tipos' => Tipo::orderBy('nome')->get(),
+        ]);
+    }
+
+    public function store(EventoRequest $request): RedirectResponse
+    {
+        $evento = Evento::create($request->validated());
+
+        return redirect()->route('eventos.show', $evento)
+            ->with('sucesso', 'Evento criado.');
+    }
+
+    public function edit(Evento $evento): View
+    {
+        return view('eventos.edit', [
+            'evento' => $evento,
+            'tipos' => Tipo::orderBy('nome')->get(),
+        ]);
+    }
+
+    public function update(EventoRequest $request, Evento $evento): RedirectResponse
+    {
+        $evento->update($request->validated());
+
+        return redirect()->route('eventos.show', $evento)
+            ->with('sucesso', 'Evento actualizado.');
+    }
+
+    public function destroy(Evento $evento): RedirectResponse
+    {
+        $evento->delete();
+
+        return redirect()->route('eventos.index')
+            ->with('sucesso', 'Evento apagado.');
     }
 }
