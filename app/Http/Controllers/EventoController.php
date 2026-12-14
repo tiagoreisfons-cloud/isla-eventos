@@ -75,4 +75,20 @@ class EventoController extends Controller
         return redirect()->route('eventos.show', $evento)
             ->with('sucesso', 'Evento criado.');
     }
+
+    public function edit(Evento $evento): View
+    {
+        return view('eventos.edit', [
+            'evento' => $evento,
+            'tipos' => Tipo::orderBy('nome')->get(),
+        ]);
+    }
+
+    public function update(EventoRequest $request, Evento $evento): RedirectResponse
+    {
+        $evento->update($request->validated());
+
+        return redirect()->route('eventos.show', $evento)
+            ->with('sucesso', 'Evento actualizado.');
+    }
 }

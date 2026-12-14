@@ -15,6 +15,12 @@ Route::get('/eventos/tipo/{tipo}', [EventoController::class, 'porTipo'])->name('
 Route::get('/eventos/{evento}', [EventoController::class, 'show'])
     ->whereNumber('evento')
     ->name('eventos.show');
+Route::get('/eventos/{evento}/editar', [EventoController::class, 'edit'])
+    ->whereNumber('evento')
+    ->name('eventos.edit');
+Route::put('/eventos/{evento}', [EventoController::class, 'update'])
+    ->whereNumber('evento')
+    ->name('eventos.update');
 
 Route::get('/tipos/{tipo:slug}', [TipoController::class, 'show'])->name('tipos.show');
 

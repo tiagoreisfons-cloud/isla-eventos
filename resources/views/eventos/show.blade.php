@@ -23,5 +23,7 @@
         <p>{{ $evento->descricao }}</p>
     @endif
 
+    <p><a href="{{ route('eventos.edit', $evento) }}" class="botao">Editar</a></p>
+
     <p><a href="{{ route('eventos.index') }}">Voltar aos eventos</a></p>
 @endsection
