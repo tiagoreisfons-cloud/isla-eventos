@@ -37,12 +37,3 @@ th { background: var(--cor-clara); }
 
 .botao { display: inline-block; background: var(--cor); color: #fff; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; }
 .rodape { background: var(--cor-clara); color: var(--cinza); padding: 1rem 0; font-size: 0.9rem; }
-
-/* PL07 · formulários e mensagens */
-.alerta-sucesso { background: #e3f1e3; border-left: 4px solid #2e7d32; }
-.alerta-erro { background: #fbe9e9; border-left: 4px solid #b3261e; }
-.erro { color: #b3261e; font-size: 0.9rem; margin: 0.25rem 0 0; }
-.formulario { max-width: 560px; }
-.formulario label { display: block; font-weight: 600; margin-top: 1rem; }
-.formulario input, .formulario select, .formulario textarea { width: 100%; padding: 0.5rem; }
-button.botao { border: 0; font: inherit; cursor: pointer; }

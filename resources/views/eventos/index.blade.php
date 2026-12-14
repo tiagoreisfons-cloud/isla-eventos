@@ -10,8 +10,6 @@
         @endif
     </h1>
 
-    <p><a href="{{ route('eventos.create') }}" class="botao">Novo evento</a></p>
-
     <p>
         <a href="{{ route('eventos.index') }}">todos</a>
         @foreach ($tipos as $t)

@@ -11,10 +11,6 @@
     @include('partials.menu')
 
     <main class="contentor">
-        @if (session('sucesso'))
-            <x-alerta tipo="sucesso">{{ session('sucesso') }}</x-alerta>
-        @endif
-
         @yield('conteudo')
     </main>
 
