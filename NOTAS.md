@@ -127,3 +127,39 @@ O `TipoSeeder` tem de correr antes do `EventoSeeder` porque os eventos têm uma 
 ### C2 — Consultas (N+1 vs `with()`)
 - Sem `with('tipo')`: faz 1 consulta para buscar os eventos + 1 consulta por cada evento para buscar o respetivo tipo (com 1000 eventos seriam **1001 consultas**).
 - Com `with('tipo')`: faz **2 consultas** (1 para os eventos e 1 para os tipos com `whereIn`), mesmo que haja 1000 eventos.
+
+## PL07
+
+### A3: @csrf
+O `_token` é um valor secreto, guardado na sessão, que o `@csrf` envia num campo escondido do
+formulário. O servidor compara os dois. Impede o ataque CSRF (Cross-Site Request Forgery): outro
+site faz o meu browser enviar um pedido a esta aplicação sem eu querer.
+Um pedido sem token que não venha da própria aplicação é recusado com 419 (Page Expired).
+No Laravel 13, o middleware deixa primeiro passar os pedidos que o browser marca como
+`Sec-Fetch-Site: same-origin`, por isso no browser o formulário sem `@csrf` pode continuar a
+funcionar. O pedido feito com o curl, sem esse cabeçalho nem token, serve para ver o 419.
+
+### B2/B3: casos (mensagens do validate no controller)
+- Título vazio: "The titulo field is required."
+- Vagas `abc`: "The vagas field must be an integer."
+- Vagas `0`: "The vagas field must be at least 1."
+- Data de ontem: "The data field must be a date after or equal to today."
+
+As mensagens estão em inglês porque o `APP_LOCALE` do `.env` é `en`.
+
+### B4: o campo inscritos
+Com `$dados`, o evento fica com 0 inscritos. Com `$request->all()`, fica com 999.
+O `#[Fillable]` só diz que colunas podem ser preenchidas em massa, e `inscritos` está lá
+(o seeder precisa). O `$dados` só tem os campos com regras de validação, e `inscritos` não tem
+nenhuma, por isso nunca chega ao `create`.
+
+### D2: after_or_equal:today ao editar
+Ao guardar um evento passado sem mudar nada, aparece o erro na data e não grava.
+A regra faz sentido ao criar, mas não ao editar: impede corrigir o título ou o local de um
+evento que já aconteceu. Ao editar, devia aceitar a data que o evento já tinha e só validar
+datas novas.
+
+### E: porque é que apagar não é uma ligação
+Uma ligação faz um pedido GET, que não deve alterar dados. O browser pode carregar a ligação antes
+do clique, um motor de busca pode segui-la e, se for partilhada, quem a abrir apaga o evento.
+Com um formulário, o pedido é DELETE (via `@method`) e leva o `@csrf`.
