@@ -57,4 +57,17 @@ class EventoController extends Controller
             'tipos' => $tipos,
         ]);
     }
+
+    public function create(): View
+    {
+        return view('eventos.create', [
+            'evento' => new Evento(),
+            'tipos' => Tipo::orderBy('nome')->get(),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        dd($request->all());
+    }
 }

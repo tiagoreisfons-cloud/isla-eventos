@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [InicioController::class, 'index'])->name('inicio');
 
 Route::get('/eventos', [EventoController::class, 'index'])->name('eventos.index');
+Route::get('/eventos/criar', [EventoController::class, 'create'])
+    ->name('eventos.create');
+Route::post('/eventos', [EventoController::class, 'store'])->name('eventos.store');
 Route::get('/eventos/tipo/{tipo}', [EventoController::class, 'porTipo'])->name('eventos.tipo');
 Route::get('/eventos/{evento}', [EventoController::class, 'show'])
     ->whereNumber('evento')
